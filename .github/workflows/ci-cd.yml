@@ -23,6 +23,8 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Run automated tests
         run: python -m pytest -q
+        env:
+          PYTHONPATH: ${{ github.workspace }}
       - name: Validate Python build
         run: python -m compileall -q app run.py
       - name: Set up Docker Buildx

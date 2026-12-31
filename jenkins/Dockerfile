@@ -1,4 +1,3 @@
-cat > jenkins/Dockerfile <<'EOF'
 FROM jenkins/jenkins:lts-jdk21
 
 USER root
@@ -8,4 +7,3 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 USER jenkins
-EOF

@@ -19,7 +19,7 @@ pipeline {
       steps { sh '. .venv/bin/activate && python -m compileall -q app run.py && test -f Dockerfile' }
     }
     stage('Testing') {
-      steps { sh '. .venv/bin/activate && pytest -q --junitxml=junit.xml' }
+      steps { sh '. .venv/bin/activate && PYTHONPATH=. pytest -q --junitxml=junit.xml' }
     }
     stage('Docker Build') {
       steps { sh 'docker build -t "$IMAGE_NAME:$IMAGE_TAG" -t "$IMAGE_NAME:latest" .' }
